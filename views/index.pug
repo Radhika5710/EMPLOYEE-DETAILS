@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  table
+    thead
+      tr
+        th ID
+        th Name
+        th Email
+        th Phone 
+        th Gender
+        th Location
+    tbody
+      each employee  in employees
+        tr
+          td= employee.ID
+          td= employee.name
+          td= employee.email
+          td= employee.phone
+          td= employee.gender 
+          td= employee.location
+          td
+            a(href=`/edit/${employee._id}`) Edit |
+            a(href=`/delete/${employee ._id}` onclick="return confirm('Are you sure?')") Delete
